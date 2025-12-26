@@ -1,0 +1,44 @@
+version: '3'
+
+services:
+  client:
+    build: client
+    container_name: client
+    ports:
+      - '8080:8080'
+    networks:
+      - app-network
+
+  server:
+    build: server
+    container_name: server
+    environment:
+      - PORT=3000
+      - BASE_API_URL=api
+      - CLIENT_URL=http://localhost:8080
+      - JWT_SECRET=ce699a3135ce8358a2b22844d143ef583a08fb80eccfc796eda1d1fb7c2e92b5
+      - MONGO_URI= mongodb+srv://gavish9531:TNWqGYMHQ2VHbXIz@cluster0.apzqank.mongodb.net/?appName=Cluster0 # Default Mongo URL & DB name when running project locally
+    ports:
+      - '3000:3000'
+    command: [
+        'sh',
+        '-c',
+        'npm run seed:db admin@example.com admin123 && npm start'
+      ] # Default email and password arguments to database seed script - update your admin email and password
+    depends_on:
+      - mongo
+    networks:
+      - app-network
+
+  mongo:
+    image: mongo:latest
+    container_name: mongodb
+    command: mongod --quiet --logpath /dev/null
+    ports:
+      - '27017:27017'
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

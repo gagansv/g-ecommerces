@@ -40,7 +40,10 @@ exports.getStoreProductsQuery = (min, max, rating) => {
     },
     {
       $match: {
-        'brand.isActive': true
+        $or: [
+          { 'brand.isActive': true },
+          { 'brand.isActive': { $exists: false } }
+        ]
       }
     },
     {

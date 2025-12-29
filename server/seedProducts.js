@@ -10,30 +10,30 @@ mongoose.connect(
 const products = [
   {
     sku: 'SHO-001',
-    name: 'Nike Running Shoes',
+    name: 'Nike Sports Shoes',
     imageUrl: 'https://example.com/nike-shoes.jpg',
-    description: 'Lightweight and comfortable Nike running shoes for daily workouts.',
-    quantity: 25,
+    description: 'Comfortable and durable Nike sports shoes for running and training.',
+    quantity: 30,
     price: 4999,
     taxable: true,
     isActive: true
   },
   {
     sku: 'MOB-001',
-    name: 'Samsung Galaxy Smartphone',
+    name: 'Samsung Mobile Phone',
     imageUrl: 'https://example.com/samsung-mobile.jpg',
-    description: 'Samsung smartphone with powerful performance and long-lasting battery.',
-    quantity: 30,
+    description: 'Samsung smartphone with excellent performance and battery life.',
+    quantity: 20,
     price: 15999,
     taxable: true,
     isActive: true
   },
   {
     sku: 'TSH-001',
-    name: 'Casual Cotton T-Shirt',
+    name: 'Casual T-Shirt',
     imageUrl: 'https://example.com/casual-tshirt.jpg',
-    description: 'Soft and breathable casual cotton t-shirt for everyday wear.',
-    quantity: 60,
+    description: 'Comfortable casual cotton t-shirt suitable for everyday wear.',
+    quantity: 50,
     price: 699,
     taxable: false,
     isActive: true
@@ -42,7 +42,7 @@ const products = [
     sku: 'SPT-001',
     name: 'Football',
     imageUrl: 'https://example.com/football.jpg',
-    description: 'Durable football suitable for training and recreational play.',
+    description: 'Strong and durable football for practice and recreational play.',
     quantity: 40,
     price: 899,
     taxable: false,

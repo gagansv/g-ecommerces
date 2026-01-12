@@ -77,29 +77,7 @@ const seedDB = async () => {
       console.log(`${chalk.green('✓')} ${chalk.green('Brands seeded.')}`);
     }
 
-    const productsCount = await Product.countDocuments();
-    if (productsCount >= NUM_PRODUCTS) {
-      console.log(`${chalk.yellow('!')} ${chalk.yellow('Sufficient number of products already exist, skipping seeding for products.')}`);
-    } else {
-      const brands = await Brand.find().select('_id');
-      for (let i = 0; i < NUM_PRODUCTS; i++) {
-        const randomCategoryIndex = faker.number.int(categories.length - 1);
-        const product = new Product({
-          sku: faker.string.alphanumeric(10),
-          name: faker.commerce.productName(),
-          description: faker.lorem.sentence(),
-          quantity: faker.number.int({ min: 1, max: 100 }),
-          price: faker.commerce.price(),
-          taxable: faker.datatype.boolean(),
-          isActive: true,
-          brand: brands[faker.number.int(brands.length - 1)]._id,
-          category: categories[randomCategoryIndex]._id
-        });
-        await product.save();
-        await Category.updateOne({ _id: categories[randomCategoryIndex]._id }, { $push: { products: product._id } });
-      }
-      console.log(`${chalk.green('✓')} ${chalk.green('Products seeded and associated with categories.')}`);
-    }
+
   } catch (error) {
     console.log(`${chalk.red('x')} ${chalk.red('Error while seeding database')}`);
     console.log(error);
